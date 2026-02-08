@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Ball : MonoBehaviour
 {
@@ -32,5 +34,54 @@ public class Ball : MonoBehaviour
         }
 
         m_Rigidbody.linearVelocity = velocity;
+    }
+}
+
+public class MainMenu : MonoBehaviour
+{
+    [SerializeField] private Button selectButton;
+    [SerializeField] private Button playButton;
+    [SerializeField] private Button exitButton;
+
+
+}
+
+public class ScorePanel : MonoBehaviour
+{
+    [SerializeField] private DataHolder dataSaved;
+    [SerializeField] private TMP_Text[] scoreFields;
+
+    public void SetPanel()
+    {
+        for (int i = 0; i < scoreFields.Length; i++)
+        {
+            scoreFields[i].text = dataSaved.PlayerHighScore[i].ToString("0000");
+        }
+    }
+}
+
+public class HighScorePanel : MonoBehaviour
+{
+    [SerializeField] private DataHolder dataSaved;
+    [SerializeField] private TMP_Text[] scoreFields;
+
+    public void SetPanel()
+    {
+        for (int i = 0; i < scoreFields.Length; i++)
+        {
+            scoreFields[i].text = dataSaved.PlayerHighScore[i].ToString("0000");
+        }
+    }
+}
+
+public class ScoreBlock : MonoBehaviour
+{
+    [SerializeField] private TMP_Text textName;
+    [SerializeField] private TMP_Text textScore;
+
+    public void UpdateBlock(ScoreData data)
+    {
+        textName.text = data.playerName;
+        textScore.text = data.score.ToString("0000");
     }
 }
