@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Data Holder", menuName = "Scriptable Objects/Generic/Data Holder", order = 0)]
@@ -13,6 +14,8 @@ public class DataHolder : ScriptableObject
 
     private const string GLOBAL_NAME = "GlobalScore";
 
+    public event Action OnPlayerNameLoaded;
+
     public void SetUp()
     {
         HighscoreData globalData = DataSystem.LoadData<HighscoreData>(GLOBAL_NAME);
@@ -24,7 +27,7 @@ public class DataHolder : ScriptableObject
             DataSystem.SaveData(globalData, GLOBAL_NAME);
         }
 
-        globalHighScore = globalData.scores;
+        globalData.scores.CopyTo(globalHighScore, 0);
     }
 
     public void SetUp(string currentPlayer)
@@ -38,7 +41,11 @@ public class DataHolder : ScriptableObject
             DataSystem.SaveData(playerData, currentPlayer);
         }
 
-        playerHighScore = playerData.scores;
+        playerData.scores.CopyTo(playerHighScore, 0);
+
+        currentName = currentPlayer;
+
+        OnPlayerNameLoaded?.Invoke();
     }
 
     public void UpdateScore(int newScore)
@@ -72,15 +79,15 @@ public class DataHolder : ScriptableObject
         {
             if (newScore > playerHighScore[i])
             {
-                for (int j = playerHighScore.Length - 1; j < i; j--)
+                for (int j = playerHighScore.Length - 1; j > i; j--)
                 {
                     playerHighScore[j] = playerHighScore[j - 1];
                 }
 
                 playerHighScore[i] = newScore;
-            }
 
-            return;
+                return;
+            }
         }
     }
 
@@ -90,9 +97,10 @@ public class DataHolder : ScriptableObject
         {
             if (newScore > globalHighScore[i].score)
             {
-                for (int j = globalHighScore.Length - 1; j < i; j--)
+                for (int j = globalHighScore.Length - 1; j > i; j--)
                 {
-                    globalHighScore[j] = globalHighScore[j - 1];
+                    globalHighScore[j].playerName = globalHighScore[j - 1].playerName;
+                    globalHighScore[j].score = globalHighScore[j - 1].score;
                 }
 
                 globalHighScore[i].playerName = currentName;

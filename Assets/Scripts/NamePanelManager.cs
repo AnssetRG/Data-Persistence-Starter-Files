@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class NamePanelManager : MonoBehaviour
 {
+    [SerializeField] private DataHolder dataSaved;
     [SerializeField] private TMP_InputField nameField;
-
 
     private void OnEnable()
     {
@@ -16,10 +16,17 @@ public class NamePanelManager : MonoBehaviour
         nameField.onEndEdit.RemoveListener(CheckName);
     }
 
+    public void InitializeName()
+    {
+        if (dataSaved.CurrentName == "") return;
+
+        nameField.text = dataSaved.CurrentName;
+
+        dataSaved.SetUp(dataSaved.CurrentName);
+    }
+
     private void CheckName(string newName)
     {
-        Debug.Log(newName);
-
-        Debug.Log(nameField.text);
+        dataSaved.SetUp(newName);
     }
 }

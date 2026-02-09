@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MainManager : MonoBehaviour
@@ -12,7 +11,12 @@ public class MainManager : MonoBehaviour
 
     public Text ScoreText;
     public GameObject GameOverText;
-    
+
+    public Text BestScoreText;
+
+    [Header("Game over Features")]
+    [SerializeField] private DataHolder data;
+
     private bool m_Started = false;
     private int m_Points;
     
@@ -36,6 +40,13 @@ public class MainManager : MonoBehaviour
                 brick.onDestroyed.AddListener(AddPoint);
             }
         }
+
+        BestScoreText.text = "Best Score : ";
+
+        if (data.GlobalHighScore[0].playerName != null)
+        {
+            BestScoreText.text += $"{data.GlobalHighScore[0].playerName} : {data.GlobalHighScore[0].score.ToString("0000")}";
+        }
     }
 
     private void Update()
@@ -57,7 +68,11 @@ public class MainManager : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.Space))
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                RestartGame();
+            }
+            else if (Input.GetKeyDown(KeyCode.KeypadEnter))
+            {
+                ExitGame();
             }
         }
     }
@@ -72,5 +87,17 @@ public class MainManager : MonoBehaviour
     {
         m_GameOver = true;
         GameOverText.SetActive(true);
+
+        data.UpdateScore(m_Points);
+    }
+
+    public void RestartGame()
+    {
+        SceneTransitionManager.Instance.LoadScene("main");
+    }
+
+    public void ExitGame()
+    {
+        SceneTransitionManager.Instance.LoadScene("menu");
     }
 }

@@ -29,6 +29,11 @@ public class ScoreData
 {
     public string playerName;
     public int score;
+
+    public override string ToString()
+    {
+        return $"({playerName} , {score})";
+    }
 }
 
 [System.Serializable]
