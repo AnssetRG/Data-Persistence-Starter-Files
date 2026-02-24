@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa1b10a85d8a2e743890b78319920819, type: 3}
   m_Name: Data Holder
   m_EditorClassIdentifier: 
-  currentName: 
+  currentName: NewPlayer
   globalHighScore:
+  - playerName: PlayerTest
+    score: 11
+  - playerName: NewPlayer
+    score: 2
+  - playerName: PlayerTest
+    score: 1
   - playerName: 
     score: 0
   - playerName: 
     score: 0
   - playerName: 
     score: 0
-  - playerName: 
-    score: 0
-  - playerName: 
-    score: 0
-  - playerName: 
-    score: 0
-  playerHighScore: 000000000000000000000000000000000000000000000000
+  playerHighScore: 020000000000000000000000000000000000000000000000
